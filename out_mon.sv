@@ -1,4 +1,3 @@
-// out_mon.sv
 class axi_mon_out extends uvm_monitor;
     `uvm_component_utils(axi_mon_out)
 

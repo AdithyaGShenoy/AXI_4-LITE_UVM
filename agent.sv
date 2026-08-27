@@ -1,4 +1,3 @@
-// agent.sv
 class axi_agent extends uvm_agent;
     `uvm_component_utils(axi_agent)
 
