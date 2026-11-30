@@ -12,10 +12,10 @@ class axi_monitor_in extends uvm_monitor;
     endfunction
 
     function void build_phase(uvm_phase phase);
-        super.build_phase(phase);
-        if (!uvm_config_db#(virtual axi4_slave_interface.MON_MOD)::get(this, "", "vif", vif))
-            `uvm_fatal(get_type_name(), "vif not found")
-    endfunction
+    super.build_phase(phase);
+    if (!uvm_config_db#(virtual axi4_slave_interface.MON_MOD)::get(this, "", "vif", vif))
+        `uvm_fatal(get_type_name(), "vif not found")
+endfunction
 
     task run_phase(uvm_phase phase);
         fork
@@ -32,13 +32,13 @@ class axi_monitor_in extends uvm_monitor;
             fork
                 begin
                     @(vif.mon_cb iff (vif.mon_cb.AWVALID && vif.mon_cb.AWREADY));
-                    item.awaddr = vif.mon_cb.AWADDR;
-                    item.awprot = vif.mon_cb.AWPROT;
+                    item.AWADDR = vif.mon_cb.AWADDR;
+                    item.AWPROT = vif.mon_cb.AWPROT;
                 end
                 begin
                     @(vif.mon_cb iff (vif.mon_cb.WVALID && vif.mon_cb.WREADY));
-                    item.wdata = vif.mon_cb.WDATA;
-                    item.wstrb = vif.mon_cb.WSTRB;
+                    item.WDATA = vif.mon_cb.WDATA;
+                    item.WSTRB = vif.mon_cb.WSTRB;
                 end
             join
             in_ap_wr.write(item);
@@ -51,8 +51,8 @@ class axi_monitor_in extends uvm_monitor;
             item = axi_seq_item::type_id::create("r_item");
 
             @(vif.mon_cb iff (vif.mon_cb.ARVALID && vif.mon_cb.ARREADY));
-            item.araddr = vif.mon_cb.ARADDR;
-            item.arprot = vif.mon_cb.ARPROT;
+            item.ARADDR= vif.mon_cb.ARADDR;
+            item.ARPROT = vif.mon_cb.ARPROT;
 
             in_ap_rd.write(item);
         end

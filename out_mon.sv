@@ -12,10 +12,10 @@ class axi_mon_out extends uvm_monitor;
     endfunction
 
     function void build_phase(uvm_phase phase);
-        super.build_phase(phase);
-        if (!uvm_config_db#(virtual axi4_slave_interface.MON_MOD)::get(this, "", "vif", vif))
-            `uvm_fatal(get_type_name(), "vif not found")
-    endfunction
+    super.build_phase(phase);
+    if (!uvm_config_db#(virtual axi4_slave_interface.MON_MOD)::get(this, "", "vif", vif))
+        `uvm_fatal(get_type_name(), "vif not found")
+endfunction
 
     task run_phase(uvm_phase phase);
         fork
@@ -30,8 +30,8 @@ class axi_mon_out extends uvm_monitor;
             item = axi_seq_item::type_id::create("rd_item");
 
             @(vif.mon_cb iff (vif.mon_cb.RVALID && vif.mon_cb.RREADY));
-            item.rdata = vif.mon_cb.RDATA;
-            item.rresp = axi_seq_item::resp_e'(vif.mon_cb.RRESP);
+            item.RDATA = vif.mon_cb.RDATA;
+            item.RRESP = axi_seq_item::resp_e'(vif.mon_cb.RRESP);
             out_ap_rd.write(item);
         end
     endtask
@@ -42,7 +42,7 @@ class axi_mon_out extends uvm_monitor;
             item = axi_seq_item::type_id::create("resp_item");
 
             @(vif.mon_cb iff (vif.mon_cb.BVALID && vif.mon_cb.BREADY));
-            item.bresp = axi_seq_item::resp_e'(vif.mon_cb.BRESP);
+            item.BRESP = axi_seq_item::resp_e'(vif.mon_cb.BRESP);
             out_ap_wr.write(item);
         end
     endtask
